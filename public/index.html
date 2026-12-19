@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevPulse | Python + Vercel 前後端分離期末專案</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>DevPulse</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#projects">作品集</a>
+        <a href="#tools">Python 工具台</a>
+        <a href="#admin">權限管理</a>
+      </nav>
+      <div class="nav-status">
+        <span id="api-badge" class="badge badge-loading">API 連線中...</span>
+        <button id="nav-auth-btn" class="btn btn-sm btn-outline" type="button">管理員登入</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">FINAL PROJECT · PYTHON FASTAPI + VERCEL</p>
+          <h1>個人作品集與<br /><span class="gradient-text">Python 雲端工具平台</span></h1>
+          <p class="hero-desc">
+            採用前後端分離架構：前端以純淨 HTML / CSS / JavaScript 透過 RESTful API 與
+            Python FastAPI 後端溝通，整合無狀態 HS256 JWT 權限驗證，並針對 Vercel Serverless 部署最佳化。
+          </p>
+          <div class="hero-actions">
+            <a href="#tools" class="btn btn-primary">體驗 Python 工具</a>
+            <a href="#projects" class="btn btn-secondary">瀏覽作品集</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="code-header">
+            <span></span><span></span><span></span>
+            <small>architecture.json</small>
+          </div>
+          <pre class="code-block"><code>{
+  "frontend": "Static HTML / CSS / JS",
+  "backend": "Python 3 + FastAPI",
+  "auth": "Stateless HS256 JWT",
+  "database": "None (Serverless Ready)",
+  "deploy": "GitHub -> Vercel"
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>精選作品集</h2>
+            <p>資料由 Python 後端 <code>GET /api/projects</code> 動態提供</p>
+          </div>
+          <div class="filter-bar">
+            <input id="project-search" type="search" placeholder="搜尋作品關鍵字..." aria-label="搜尋作品" />
+            <button id="refresh-projects-btn" class="btn btn-sm btn-secondary" type="button">重新載入</button>
+          </div>
+        </div>
+        <div id="category-pills" class="category-pills"></div>
+        <div id="projects-grid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- Python Tools Section -->
+    <section id="tools" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Python 線上工具台</h2>
+            <p>將運算邏輯交給 Python FastAPI 後端處理，展示前後端分離協作</p>
+          </div>
+        </div>
+
+        <div class="tools-grid">
+          <!-- Tool 1: Text Analyzer -->
+          <div class="panel">
+            <h3>1. 文字分析與詞頻統計</h3>
+            <p class="panel-sub">呼叫 <code>POST /api/tools/text-analyze</code></p>
+            <textarea id="text-input" rows="5" placeholder="輸入一段中文或英文文章、程式碼或報告內容...">Python FastAPI is fast, modern, and great for building APIs on Vercel Serverless Functions. Python makes backend development clean and productive.</textarea>
+            <button id="analyze-text-btn" class="btn btn-primary" type="button">開始分析</button>
+            <div id="text-result" class="result-box hidden"></div>
+          </div>
+
+          <!-- Tool 2: Password Strength -->
+          <div class="panel">
+            <h3>2. 密碼強度與熵值檢測</h3>
+            <p class="panel-sub">呼叫 <code>POST /api/tools/password-check</code></p>
+            <div class="input-row">
+              <input id="password-input" type="text" value="MyFinalProj@2026" placeholder="輸入測試密碼..." />
+              <button id="check-pw-btn" class="btn btn-primary" type="button">檢測強度</button>
+            </div>
+            <div id="pw-result" class="result-box hidden"></div>
+          </div>
+
+          <!-- Tool 3: Hash & Base64 -->
+          <div class="panel">
+            <h3>3. SHA-256 雜湊與 Base64 編解碼</h3>
+            <p class="panel-sub">呼叫 <code>POST /api/tools/hash-encode</code></p>
+            <textarea id="hash-input" rows="3" placeholder="輸入要雜湊或 Base64 編解碼的文字...">Hello Vercel Python!</textarea>
+            <div class="form-actions">
+              <button id="hash-encode-btn" class="btn btn-primary" type="button">編碼 &amp; 計算 Hash</button>
+              <button id="hash-decode-btn" class="btn btn-secondary" type="button">Base64 解碼</button>
+            </div>
+            <div id="hash-result" class="result-box hidden"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Auth & Admin Section -->
+    <section id="admin" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>會員登入與權限控管</h2>
+            <p>無資料庫架構下使用 HS256 JWT Bearer Token 保護後端 API</p>
+          </div>
+        </div>
+
+        <!-- Login Card -->
+        <div id="login-panel" class="panel auth-panel">
+          <h3>管理員登入</h3>
+          <p class="panel-sub">預設 Demo 帳密：<code>admin</code> / <code>demo1234</code>（可在 Vercel 環境變數修改）</p>
+          <form id="login-form" class="form-grid">
+            <label>
+              <span>帳號</span>
+              <input id="login-username" type="text" required placeholder="admin" />
+            </label>
+            <label>
+              <span>密碼</span>
+              <input id="login-password" type="password" required placeholder="demo1234" />
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">登入取得 Token</button>
+              <button id="fill-demo-btn" type="button" class="btn btn-secondary">一鍵填入 Demo 帳密</button>
+            </div>
+          </form>
+          <p id="login-msg" class="feedback-msg"></p>
+        </div>
+
+        <!-- Authenticated Admin Panel -->
+        <div id="admin-panel" class="panel auth-panel hidden">
+          <div class="admin-header">
+            <div>
+              <h3>管理員控制台 <span class="badge badge-ok">已驗證 JWT</span></h3>
+              <p id="admin-user-info" class="panel-sub"></p>
+            </div>
+            <button id="logout-btn" class="btn btn-sm btn-outline" type="button">登出</button>
+          </div>
+
+          <div id="admin-overview-box" class="overview-grid"></div>
+
+          <hr class="divider" />
+          <h4>新增作品項目（受保護路由 <code>POST /api/projects</code>）</h4>
+          <p class="panel-sub">註：無資料庫模式下為記憶體暫存，Serverless 冷啟動後會恢復初始資料。</p>
+          <form id="create-project-form" class="form-grid">
+            <label>
+              <span>作品標題</span>
+              <input id="proj-title" type="text" required placeholder="例如：期末專題展示系統" />
+            </label>
+            <label>
+              <span>分類</span>
+              <input id="proj-category" type="text" required value="Final Project" />
+            </label>
+            <label class="full-width">
+              <span>簡介</span>
+              <textarea id="proj-summary" rows="2" required placeholder="簡述這個專案的功能與技術亮點..."></textarea>
+            </label>
+            <label>
+              <span>標籤（逗號分隔）</span>
+              <input id="proj-tags" type="text" value="Python, FastAPI, Vercel" />
+            </label>
+            <label>
+              <span>連結</span>
+              <input id="proj-link" type="text" value="#projects" />
+            </label>
+            <div class="form-actions full-width">
+              <button type="submit" class="btn btn-primary">新增到作品集</button>
+            </div>
+          </form>
+          <p id="admin-msg" class="feedback-msg"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>DevPulse · Built with Python FastAPI &amp; Vanilla JS · Ready for GitHub &amp; Vercel</p>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
